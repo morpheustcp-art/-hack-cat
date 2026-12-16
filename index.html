@@ -6,25 +6,15 @@
     <title>SISTEMA COMPROMETIDO</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            background-color: black;
-            overflow: hidden;
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+        body { background-color: black; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
         .glitch {
-            text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
-                         0.025em 0.04em 0 #fffc00;
+            text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00;
             animation: glitch 725ms infinite;
         }
         @keyframes glitch {
             0% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
-            15% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
             16% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.03em -0.04em 0 #fffc00; }
-            49% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.03em -0.04em 0 #fffc00; }
             50% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
-            99% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
             100% { text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.04em 0 #fc00ff, -0.04em -0.025em 0 #fffc00; }
         }
     </style>
@@ -32,14 +22,19 @@
 <body class="flex items-center justify-center h-screen w-screen">
 
     <div id="overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black text-center p-4 cursor-pointer">
-        <!-- Imagem do Gato Hacker -->
-        <img src="https://i.imgur.com/your-cat-image.jpg" alt="Hacker Cat" class="w-64 h-64 object-contain mb-6 rounded-lg border-4 border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.8)]">
+        <img src="https://i.imgur.com/mK6S8Xp.jpg" alt="Hacker Cat" class="w-64 h-64 object-cover mb-6 rounded-lg border-4 border-green-500 shadow-[0_0_30px_rgba(34,197,94,1)] mx-auto">
         
         <h1 class="glitch text-4xl md:text-6xl font-black text-green-500 uppercase leading-tight">
-            Você foi <br> <span class="text-white">Hackeado</span>
+            Você foi <br> <span class="text-white">Hackeado</span> 💀
         </h1>
         
-        <p class="text-xl text-green-400 mt-4 font-mono">por Dom Carlone</p>
+        <p class="text-2xl text-green-400 mt-4 font-mono font-bold">por Dom Carlone 👑</p>
+        
+        <div class="mt-6 px-4 text-green-300 font-mono text-sm md:text-lg space-y-2">
+            <p>⚠️ Desconectei você das redes sociais por 1 min, descanse... 💤</p>
+            <p class="text-white italic">"Mas e se eu quiser deixar você preso aqui pra sempre, hein?" 😈🔥</p>
+            <p class="text-xs opacity-70">[SISTEMA COMPROMETIDO - ACESSO TOTAL] 💻🐱</p>
+        </div>
         
         <div id="timer" class="mt-8 text-2xl font-mono text-red-600 font-bold">
             SISTEMA TRAVADO: 60s
@@ -52,47 +47,69 @@
         let timeLeft = 60;
         let isLocked = true;
 
-        // Função para forçar tela cheia (exige interação do usuário)
         function enterFullscreen() {
             const elem = document.documentElement;
-            if (elem.requestFullscreen) {
-                elem.requestFullscreen();
-            } else if (elem.webkitRequestFullscreen) {
-                elem.webkitRequestFullscreen();
-            }
+            if (elem.requestFullscreen) elem.requestFullscreen();
+            else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
         }
 
-        // Inicia o processo ao clicar em qualquer lugar da tela
         overlay.addEventListener('click', () => {
             enterFullscreen();
         });
 
-        // Timer de contagem regressiva
         const countdown = setInterval(() => {
             timeLeft--;
             timerDisplay.innerText = `SISTEMA TRAVADO: ${timeLeft}s`;
-            
             if (timeLeft <= 0) {
                 clearInterval(countdown);
                 isLocked = false;
                 timerDisplay.innerText = "ACESSO LIBERADO";
                 timerDisplay.classList.replace('text-red-600', 'text-green-600');
-                alert("O tempo de travamento expirou. Você pode sair agora.");
+                alert("O tempo de travamento expirou.");
             }
         }, 1000);
 
-        // Tenta impedir a navegação para trás (histórico)
-        window.history.pushState(null, null, window.location.href);
+        // Loop de alertas para travar a navegação
+        function spamAlerts() {
+            if (isLocked) {
+                alert("ERRO CRÍTICO: Acesso Negado!");
+                alert("Dom Carlone assumiu o controle do sistema.");
+                alert("Tentativa de saída detectada. Reiniciando travas...");
+                alert("SISTEMA BLOQUEADO POR SEGURANÇA");
+                spamAlerts();
+            }
+        }
+
+        // Loop agressivo de alertas para impedir interação
+        setInterval(() => {
+            if (isLocked) spamAlerts();
+        }, 500);
+
+        function lockHistory() {
+            window.history.pushState(null, null, window.location.href);
+            window.history.pushState(null, null, window.location.href);
+        }
+        
+        setInterval(lockHistory, 100);
+
         window.onpopstate = function() {
             if (isLocked) {
-                window.history.pushState(null, null, window.location.href);
+                lockHistory();
+                spamAlerts();
             }
         };
 
-        // Alerta ao tentar fechar a aba
         window.onbeforeunload = function() {
             if (isLocked) {
                 return "O sistema ainda está sob controle de Dom Carlone!";
+            }
+        };
+
+        // Bloqueio de teclas e clique direito
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
+                return false;
             }
         };
     </script>
